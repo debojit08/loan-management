@@ -316,7 +316,7 @@ function LoanDetail({ refreshLoans }) {
           <div className="profile-avatar">{loanPersonInitials}</div>
           <div>
             <h4 className="mb-0 loan-detail-title">
-              <span className="d-block">Person&apos;s</span>
+              <span className="d-block">{(loan.personName || 'Person')}&apos;s</span>
               <span className="d-block">Loan details</span>
             </h4>
           </div>
@@ -390,12 +390,6 @@ function LoanDetail({ refreshLoans }) {
               <div className="border p-3 rounded">
                 <small className="text-muted">Contact</small>
                 <p className="mb-0">{loan.contact || 'N/A'}</p>
-              </div>
-            </div>
-            <div className="col-md-6 mb-3">
-              <div className="border p-3 rounded">
-                <small className="text-muted">Email</small>
-                <p className="mb-0">{loan.email || 'N/A'}</p>
               </div>
             </div>
             <div className="col-md-6 mb-3">
