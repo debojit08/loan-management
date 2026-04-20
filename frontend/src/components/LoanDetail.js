@@ -290,6 +290,10 @@ function LoanDetail({ refreshLoans }) {
     : Number(loan.amountGiven || 0) + principalPaidTotal;
   const totalInterestGenerated = Number(loan.totalInterestPaid ?? totalInterestCollected) || 0;
   const totalInterestPaymentCount = interestPayments.length;
+  const totalInterestPaymentCount = interestPayments.reduce((sum, payment) => {
+    const monthsCovered = Math.max(1, Number(payment.monthsCovered) || 1);
+    return sum + monthsCovered;
+  }, 0);
   const totalPrincipalAndInterest = totalPrincipalAmount + totalInterestGenerated;
   const visiblePayments = loan.payments.filter(
     (payment) => !(payment.type === 'principal' && Number(payment.amount) <= 0)
